@@ -35,6 +35,10 @@
                         <button type="submit" class="btn btn-success w-100 py-2 mt-2">Войти</button>
                     </form>
 
+                    <div class="text-center mt-2">
+                        <a href="{% url 'password_reset' %}" class="text-muted text-decoration-none" style="font-size: 14px;">Забыли пароль?</a>
+                    </div>
+
                     <div class="text-center mt-3">
                         <small>Нет аккаунта? <a href="{% url 'register' %}" class="text-success text-decoration-none">Зарегистрироваться</a></small>
                     </div>

@@ -133,3 +133,12 @@ STATIC_URL = '/static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_REDIRECT_URL = 'index'
 LOGOUT_REDIRECT_URL = 'index'
+# Настройки для отправки реальных писем через Яндекс
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.yandex.ru'
+EMAIL_PORT = 465
+EMAIL_USE_SSL = True
+EMAIL_HOST_USER = 'nechaev.maksi@yandex.ru'        # <-- Впишите сюда вашу почту
+EMAIL_HOST_PASSWORD = 'kqcdxsyhnucwzorv'      # <-- Впишите сюда 16-значный пароль из Шага 1
+DEFAULT_FROM_EMAIL = 'nechaev.maksi@yandex.ru'    # <-- И сюда тоже вашу почту
+
