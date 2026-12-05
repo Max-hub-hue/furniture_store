@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mt-5">
+    <div class="col-md-6">
+        {% if item.image_url and item.image_url != "" %}
+        <img src="{{ item.image_url }}" class="img-fluid rounded shadow-sm" alt="{{ item.title }}">
+        {% else %}
+        <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded" style="height: 400px;">
+            <span>Нет фото</span>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-6">
+        <h1>{{ item.title }}</h1>
+        <!-- Зеленая цена -->
+        <h3 class="text-success my-3">{{ item.price }} руб.</h3>
+        <p class="lead">{{ item.description }}</p>
+
+        <a href="{% url 'add_to_cart' item.pk %}" class="btn btn-success btn-lg mt-3">Добавить в корзину</a>
+        <a href="/catalog/" class="btn btn-outline-secondary btn-lg mt-3">Назад в каталог</a>
+    </div>
+</div>
+{% endblock %}

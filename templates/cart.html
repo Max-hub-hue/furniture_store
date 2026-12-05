@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mt-5 mb-4">Ваша корзина</h1>
+
+    {% if cart_items %}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Товар</th>
+            <th>Количество</th>
+            <th>Цена</th>
+            <th>Итого</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.price }} руб.</td>
+            <td>{{ item.total_price }} руб.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3" class="text-end"><strong>Итого к оплате:</strong></td>
+            <td><strong>{{ total_price }} руб.</strong></td>
+        </tr>
+    </tfoot>
+</table>
+
+<div class="text-end">
+    <a href="{% url 'checkout' %}" class="btn btn-success btn-lg">Оформить заказ</a>
+    <a href="/catalog/" class="btn btn-outline-secondary btn-lg">Продолжить покупки</a>
+</div>
+    {% else %}
+<div class="alert alert-info">Ваша корзина пуста. <a href="/catalog/">Перейти в каталог</a></div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Главный баннер -->
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm mt-4">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-5 fw-bold text-success">Мебель для вашего уюта</h1>
+        <p class="col-md-8 mx-auto fs-4">Мы создаем уют в вашем доме. Шкафы, диваны, столы — всё, что нужно для комфортной жизни по доступным ценам.</p>
+        <a href="/catalog/" class="btn btn-success btn-lg mt-3 px-5">Перейти в каталог</a>
+    </div>
+</div>
+
+<!-- Блок с преимуществами -->
+<div class="row text-center mt-5">
+    <div class="col-md-4">
+        <h3>🚚 Быстрая доставка</h3>
+        <p>Привезем ваш заказ в течение 2 дней по городу.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>⭐ Качественная мебель</h3>
+        <p>Только надежные материалы и проверенные фабрики.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>🛠 Гарантия</h3>
+        <p>Даем 2 года гарантии на всю продукцию.</p>
+    </div>
+</div>
+{% endblock %}

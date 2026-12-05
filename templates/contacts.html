@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mt-5 mb-4">Контакты</h1>
+
+<div class="row">
+    <div class="col-md-5">
+        <p><strong>Наш адрес:</strong> г. Тула, ул. Ленина, д. 1.</p>
+        <p><strong>Телефон:</strong> +7 (999) 123-45-67</p>
+        <p><strong>Email:</strong> info@furniture-store.ru</p>
+    </div>
+
+    <div class="col-md-7">
+        <h3>Напишите нам</h3>
+        <form method="post" class="mt-3">
+            {% csrf_token %} <!-- Обязательная защита от CSRF-атак -->
+            {{ form.as_p }}  <!-- Выводим поля формы -->
+            <button type="submit" class="btn btn-success">Отправить сообщение</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
